@@ -1,4 +1,4 @@
-## SQLite3 Cookbook
+## SQLite3
 
 Python连接SQLite3示例
 
