@@ -9,21 +9,27 @@ import sys
 import sqlite3
 
 try:
-    with sqlite3.connect('sqlite3_file.sqlite3') as conn:
+    with sqlite3.connect('test_db.sqlite3') as conn:
         # 创建表
-        conn.execute('CREATE TABLE user(user_id varchar(128), user_name varchar(128))')
+        conn.execute('CREATE TABLE tb_name(v1 varchar(1), v2 varchar(1))')
 
         # 新增数据
-        conn.execute('INSERT INTO user VALUES(?, ?)', (uid, user_name))
+        conn.execute('INSERT INTO tb_name VALUES(?, ?)', ('a', 'b'))
 
         # 查询数据
         cursor = conn.cursor()
-        cursor.execute('SELECT * FROM user')
-        result = cursor.fetchall()
-        print(result)
+        cursor.execute('SELECT * FROM tb_name')
+        results = cursor.fetchall()
+        assert isinstance(results, list)
+        for r in results:
+            assert isinstance(r, tuple)
+            assert r == ('a', 'b')
             
         # 删除数据
-        conn.execute('DELETE FROM user WHERE user_id=?', (uid,))
+        conn.execute('DELETE FROM tb_name WHERE v1=?', ('a',))
+
+        # 删除表
+        conn.execute('DROP TABLE tb_name')
 except sqlite3.OperationalError as err:
         print(err, file=sys.stderr)
 ```
