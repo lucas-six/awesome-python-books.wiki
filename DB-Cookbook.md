@@ -1,6 +1,6 @@
 ## SQLite3
 
-Python连接SQLite3示例
+Python示例
 
 ```python
 #!/usr/bin/env python3
